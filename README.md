@@ -19,6 +19,7 @@ Central repository for reusable Gemini agent definitions across projects.
 
 | Rule | File | Scope |
 | :--- | :--- | :--- |
+| **Codebase Respect** | [`rules/codebase-respect.md`](./rules/codebase-respect.md) | Always-on guardrail to inspect and match the repo's existing stack without unrequested refactoring |
 | **Git Workflow** | [`rules/git-workflow.md`](./rules/git-workflow.md) | Always-on Conventional Commits, branch naming regex, and Husky/Commitlint hook requirements |
 
 ## Skills

@@ -16,11 +16,12 @@ Every repository must enforce the following Git standards:
    - Examples: `feat/user-profile`, `fix/123-login-crash`, `chore/update-deps`.
    - Enforced by `.husky/pre-push` (skipping pushes directly to `main`/`master` only if explicitly permitted by the repo).
 
-3. **Automatic Hook Installation**:
-   - `package.json` must include `"postinstall": "husky || true"` so hooks install automatically.
+3. **Automatic Hook Installation (Node/JS/TS repos)**:
+   - Repositories with a `package.json` must include `"postinstall": "husky || true"` so hooks install automatically.
+   - In non-Node repositories (e.g., Python, Go, Rust), follow the same branch naming and Conventional Commit rules without introducing a `package.json` unless explicitly requested.
 
 ## Agent Behavior
 
 - Always create branches and write commit messages that satisfy the rules above on the first try.
 - Never bypass hooks with `--no-verify` unless explicitly instructed by the user.
-- If a target project already has these files configured, leave them intact. If any are missing when bootstrapping or updating a repo, use the `setup-git-hooks` skill (and `templates/git-hooks/`) to add them.
+- If a target project already has these files configured, leave them intact. If any are missing when bootstrapping or updating a Node/JS/TS repo, use the `setup-git-hooks` skill (and `templates/git-hooks/`) to add them.

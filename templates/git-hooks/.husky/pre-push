@@ -1,0 +1,16 @@
+#!/usr/bin/env sh
+branch="$(git rev-parse --abbrev-ref HEAD)"
+
+# Allow detached HEAD (e.g. tag pushes / CI)
+if [ "$branch" = "HEAD" ]; then
+  exit 0
+fi
+
+regex='^(feat|fix|chore|docs|refactor|test)/([0-9]+-)?[a-z0-9]+(-[a-z0-9]+)*$'
+
+if ! printf '%s\n' "$branch" | grep -Eq "$regex"; then
+  echo "ERROR: Invalid branch name '$branch'."
+  echo "Branch name must match: $regex"
+  echo "Examples: feat/user-profile, fix/123-login-crash, chore/update-deps"
+  exit 1
+fi

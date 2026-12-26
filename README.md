@@ -6,14 +6,11 @@ Central repository for reusable Gemini agent definitions across projects.
 
 | Agent | File | Focus |
 | :--- | :--- | :--- |
-| **Planner** | [`agents/planner.md`](./agents/planner.md) | Product & technical planning, scoping, architecture decisions, and task breakdowns |
-| **UI/UX Designer** | [`agents/ui-ux-designer.md`](./agents/ui-ux-designer.md) | User flows, screen layouts, design tokens, component states, and accessibility |
-| **Expo Coder** | [`agents/expo-coder.md`](./agents/expo-coder.md) | React Native / Expo UI, navigation, state management, and cross-platform performance |
-| **Frontend Web Coder** | [`agents/frontend-web-coder.md`](./agents/frontend-web-coder.md) | React & TypeScript web UI, responsive layouts, state management, accessibility, and web performance |
-| **Backend Coder** | [`agents/backend-coder.md`](./agents/backend-coder.md) | API design, data modeling, auth/security rules, and server-side logic |
-| **Tester** | [`agents/tester.md`](./agents/tester.md) | Test planning, automated unit/integration/E2E verification, and bug reporting |
-| **Reviewer** | [`agents/reviewer.md`](./agents/reviewer.md) | Code quality, architecture, mobile/backend best practices, security, and maintainability |
-| **Release Agent** | [`agents/release-agent.md`](./agents/release-agent.md) | Versioning, changelogs, rollout sequencing, readiness checks, and rollback plans |
+| **Planner** | [`agents/planner.md`](./agents/planner.md) | Product & technical planning, scoping, architecture decisions, and drafting tracker-ready tasks |
+| **Coder** | [`agents/coder.md`](./agents/coder.md) | Stack-agnostic frontend, mobile, backend, full-stack, and infra implementation using existing conventions and installed plugins |
+| **Tester** | [`agents/tester.md`](./agents/tester.md) | Test planning, automated unit/integration/E2E verification (test files only), and bug reporting |
+| **Reviewer** | [`agents/reviewer.md`](./agents/reviewer.md) | Code quality, architecture, stack-appropriate best practices, security, and maintainability |
+| **Release Agent** | [`agents/release-agent.md`](./agents/release-agent.md) | Versioning, changelogs, rollout sequencing, readiness checks, rollback plans, and approval-gated releases |
 
 ## Rules
 
@@ -21,6 +18,7 @@ Central repository for reusable Gemini agent definitions across projects.
 | :--- | :--- | :--- |
 | **Codebase Respect** | [`rules/codebase-respect.md`](./rules/codebase-respect.md) | Always-on guardrail to inspect and match the repo's existing stack without unrequested refactoring |
 | **Git Workflow** | [`rules/git-workflow.md`](./rules/git-workflow.md) | Always-on Conventional Commits, branch naming regex, and Husky/Commitlint hook requirements |
+| **Team Workflow** | [`rules/team-workflow.md`](./rules/team-workflow.md) | Always-on `planner → coder → tester → reviewer → release-agent` handoffs, branch/PR ownership, retry cap, and skip rules |
 
 ## Skills
 
@@ -34,7 +32,7 @@ Central repository for reusable Gemini agent definitions across projects.
 
 ## Structure
 
-Each agent lives in `agents/<name>.md` with YAML frontmatter (`name`, `description`) followed by its role instructions, workflow, guidelines, and output format. Tool/MCP bindings are intentionally omitted so every agent stays portable across environments and can be wired to specific tools per project.
+Each agent lives in `agents/<name>.md` with YAML frontmatter (`name`, `description`) followed by its role instructions, workflow, guidelines, and output format. Tool/MCP bindings are intentionally omitted so every agent stays portable across environments and can be wired to specific tools per project. `coder` is intentionally stack-agnostic and pairs with installed framework/platform plugins (such as official Expo, Vercel/React, Modern Web Guidance, Flutter, Firebase, Google Cloud, Linear, and GitHub) for stack expertise.
 
 ## Usage
 

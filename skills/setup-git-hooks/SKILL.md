@@ -18,7 +18,7 @@ Use this skill when bootstrapping a new project or when a repository is missing 
    - Runs `npx --no -- commitlint --edit "$1"`.
 4. **`.husky/pre-push`**:
    - Enforces branch naming regex:
-     `^(feat|fix|chore|docs|refactor|test)/([0-9]+-)?[a-z0-9]+(-[a-z0-9]+)*$`
+     `^(feat|fix|chore|docs|refactor|test|ci|perf|release|hotfix)/([0-9]+-)?[a-z0-9]+([.-][a-z0-9]+)*$`
 
 ## Steps
 

@@ -12,8 +12,8 @@ Every repository must enforce the following Git standards:
    - Enforced by `commitlint.config.mjs` + `.husky/commit-msg`.
 
 2. **Branch Naming**:
-   - Must match: `^(feat|fix|chore|docs|refactor|test)/([0-9]+-)?[a-z0-9]+(-[a-z0-9]+)*$`
-   - Examples: `feat/user-profile`, `fix/123-login-crash`, `chore/update-deps`.
+   - Must match: `^(feat|fix|chore|docs|refactor|test|ci|perf|release|hotfix)/([0-9]+-)?[a-z0-9]+([.-][a-z0-9]+)*$`
+   - Examples: `feat/user-profile`, `fix/123-login-crash`, `ci/add-checks`, `perf/cache-queries`, `release/v1.2.0`, `hotfix/456-auth-fix`.
    - Enforced by `.husky/pre-push` (skipping pushes directly to `main`/`master` only if explicitly permitted by the repo).
 
 3. **Automatic Hook Installation (Node/JS/TS repos)**:

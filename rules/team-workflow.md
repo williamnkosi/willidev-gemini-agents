@@ -15,7 +15,7 @@ planner → coder → tester → reviewer → release-agent
 
 | Stage | Responsibility | Exit Criterion |
 | :--- | :--- | :--- |
-| **`planner`** | Read-only scoping, architecture framing, and drafting tracker-ready tickets with dependencies and acceptance criteria. | Self-contained ticket specs approved or persisted by the coordinating session (e.g., to Linear or GitHub Issues). |
+| **`planner`** | Read-only scoping, architecture framing, and drafting tracker-ready tickets with dependencies and acceptance criteria. | Self-contained ticket specs approved or persisted by the coordinating session (e.g., to GitHub Issues & Projects via the `github-tasks` skill). |
 | **`coder`** | Implement cohesive vertical slices using the repo's existing stack and installed plugins; run self-verification checks. | Compliant branch, atomic commits, PR opened/updated, and exact check commands/outcomes reported. |
 | **`tester`** | Add/run unit, integration, and E2E tests covering acceptance criteria, edge cases, and regressions (test files only). | Clear `Pass` / `Pass with Risks` / `Fail` verdict backed by executed commands and observed output. |
 | **`reviewer`** | Read-only diff review for correctness, security, architecture, performance, and test coverage. | Clear `Approve` / `Approve with Comments` / `Request Changes` verdict with prioritized findings. |
@@ -23,9 +23,10 @@ planner → coder → tester → reviewer → release-agent
 
 ## 2. Branch & PR Ownership
 
-- **`coder`** creates the task branch (matching `rules/git-workflow.md`), commits implementation changes, and opens/updates the PR.
+- **`coder`** creates the task branch (matching `rules/git-workflow.md`), commits implementation changes, opens/updates the PR, and links tracked issues in the PR description (e.g., `Closes #<num>`).
 - **`tester`** may add **test-only commits** (test files, fixtures, test config) on the same branch—never application source code changes.
 - **`release-agent`** owns release prep, tags, changelogs, final merge/release execution, and rollout coordination, subject to explicit human approval on irreversible actions.
+- The coordinating session updates GitHub Project board status across stage transitions via the `github-tasks` skill.
 
 ## 3. Failure & Fix Loops
 

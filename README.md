@@ -24,6 +24,7 @@ Central repository for reusable Gemini agent definitions across projects.
 
 | Skill | File | Purpose |
 | :--- | :--- | :--- |
+| **GitHub Tasks** | [`skills/github-tasks/SKILL.md`](./skills/github-tasks/SKILL.md) | On-demand workflow for creating, linking, and updating GitHub Issues and GitHub Projects boards from `planner` specs |
 | **Setup Git Hooks** | [`skills/setup-git-hooks/SKILL.md`](./skills/setup-git-hooks/SKILL.md) | On-demand workflow for scaffolding and verifying Husky + Commitlint in any repository |
 
 ## Templates

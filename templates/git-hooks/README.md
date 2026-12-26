@@ -6,7 +6,7 @@ Copy these files into the root of any Node/JS/TS repository to enforce Conventio
 
 - `commitlint.config.mjs` — extends `@commitlint/config-conventional`
 - `.husky/commit-msg` — validates commit messages via `commitlint`
-- `.husky/pre-push` — validates branch names against `^(feat|fix|chore|docs|refactor|test)/([0-9]+-)?[a-z0-9]+(-[a-z0-9]+)*$`
+- `.husky/pre-push` — validates branch names against `^(feat|fix|chore|docs|refactor|test|ci|perf|release|hotfix)/([0-9]+-)?[a-z0-9]+([.-][a-z0-9]+)*$`
 
 ## Setup
 

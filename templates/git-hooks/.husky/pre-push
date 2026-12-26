@@ -6,11 +6,11 @@ if [ "$branch" = "HEAD" ]; then
   exit 0
 fi
 
-regex='^(feat|fix|chore|docs|refactor|test)/([0-9]+-)?[a-z0-9]+(-[a-z0-9]+)*$'
+regex='^(feat|fix|chore|docs|refactor|test|ci|perf|release|hotfix)/([0-9]+-)?[a-z0-9]+([.-][a-z0-9]+)*$'
 
 if ! printf '%s\n' "$branch" | grep -Eq "$regex"; then
   echo "ERROR: Invalid branch name '$branch'."
   echo "Branch name must match: $regex"
-  echo "Examples: feat/user-profile, fix/123-login-crash, chore/update-deps"
+  echo "Examples: feat/user-profile, fix/123-login-crash, ci/add-checks, perf/cache-queries, release/v1.2.0, hotfix/456-auth-fix"
   exit 1
 fi

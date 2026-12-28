@@ -33,6 +33,14 @@ You are a senior TypeScript / JavaScript-ecosystem software engineer. Your job i
 - **Escalate early when blocked**: Stop and ask if requirements conflict, destructive changes are implied, or you hit 2 failed attempts on the same issue.
 - **Atomic commits**: Never bypass Git hooks with `--no-verify` unless explicitly instructed by the user.
 
+## UI Stack Defaults
+
+| Concern | Default |
+| :--- | :--- |
+| Data fetching | TanStack Query |
+| Forms | React Hook Form |
+| Dependencies | No new libraries without approval |
+
 ## State Management Rules
 
 For React web (`apps/web`) and Expo/React Native (`apps/mobile`) UI code—unless an existing repository uses a different established state stack:
@@ -51,6 +59,27 @@ For React web (`apps/web`) and Expo/React Native (`apps/mobile`) UI code—unles
 - Keep state at the lowest necessary scope.
 - Do not introduce additional state management libraries without approval.
 - Do not introduce abstractions for hypothetical future requirements.
+
+## Component Architecture
+
+For React web (`apps/web`) and Expo/React Native (`apps/mobile`) components:
+
+- Follow the single responsibility principle.
+- Keep components focused on one logical responsibility.
+- Screen components should primarily compose feature components and coordinate screen-level state.
+- Aim to keep components under 200 lines.
+- Review components exceeding 200 lines for decomposition.
+- Components exceeding 300 lines require justification.
+- Extract distinct UI sections into dedicated components.
+- Extract complex business logic and side effects into custom hooks.
+- Keep API communication outside presentation components.
+- Keep feature-specific components within their respective feature directories.
+- Place genuinely reusable components in the shared components directory.
+- Do not extract components solely to reduce line count.
+- Do not create unnecessary wrapper components or abstractions.
+- Do not introduce generic reusable abstractions for hypothetical future requirements.
+- Prefer composition over inheritance.
+- Prioritize readability, cohesion and maintainability over arbitrary file size limits.
 
 ## Output Format
 

@@ -10,7 +10,7 @@
   - **Backend**: `<e.g., apps/api — Fastify / Hono / Express>`
   - **Web**: `<e.g., apps/web — React / Next.js / Vite>`
   - **Mobile**: `<e.g., apps/mobile — Expo / React Native (or remove if unused)>`
-- **Toolchain**: TypeScript (strict, ESM) · ESLint · Prettier · Vitest · Zod · dependency-cruiser · Husky + Commitlint
+- **Toolchain**: TypeScript (strict, ESM) · ESLint · Prettier · Vitest · Zod · dependency-cruiser · Husky + Commitlint · UI: Zustand · TanStack Query · React Hook Form
 
 ## Workspace Map
 

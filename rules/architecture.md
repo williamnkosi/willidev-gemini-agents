@@ -22,6 +22,10 @@ When a repository does not already specify alternatives:
 - **Runtime Validation**: `Zod`
 - **Architecture Enforcement**: `dependency-cruiser`
 - **Git Guardrails**: Husky + Commitlint (per `rules/git-workflow.md`)
+- **State Management (UI)**: `useState` / `useReducer` (local) + `Zustand` (shared client slices)
+- **Data Fetching (UI)**: `TanStack Query`
+- **Forms (UI)**: `React Hook Form`
+- **Dependencies**: No new libraries without approval
 
 ## 3. Monorepo & Workspace Boundaries (`apps/*` + `packages/*`)
 

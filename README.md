@@ -17,7 +17,7 @@ Central TypeScript / JavaScript-ecosystem **Agent Factory** for reusable Gemini 
 | Rule | File | Scope |
 | :--- | :--- | :--- |
 | **Architecture** | [`rules/architecture.md`](./rules/architecture.md) | Always-on hybrid architecture (Ports & Adapters backend, Feature-Sliced web/mobile), workspace boundaries, strict TS, and Zod validation |
-| **Codebase Respect** | [`rules/codebase-respect.md`](./rules/codebase-respect.md) | Always-on guardrail to inspect JS/TS repos, follow TypeScript-first and lockfile discipline, and avoid unrequested refactoring |
+| **Codebase Respect** | [`rules/codebase-respect.md`](./rules/codebase-respect.md) | Always-on guardrail to inspect JS/TS repos, follow TypeScript-first and lockfile discipline, and apply the Refactoring Policy |
 | **Git Workflow** | [`rules/git-workflow.md`](./rules/git-workflow.md) | Always-on Conventional Commits, branch naming regex, and Husky/Commitlint hook requirements for JS/TS repos |
 | **Team Workflow** | [`rules/team-workflow.md`](./rules/team-workflow.md) | Always-on `planner → coder → tester → reviewer → release-agent` handoffs, branch/PR ownership, retry cap, and skip rules |
 

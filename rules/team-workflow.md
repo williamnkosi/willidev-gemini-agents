@@ -15,10 +15,10 @@ planner → coder → tester → reviewer → release-agent
 
 | Stage | Responsibility | Exit Criterion |
 | :--- | :--- | :--- |
-| **`planner`** | Read-only scoping, architecture framing, and drafting tracker-ready tickets with dependencies and acceptance criteria. | Self-contained ticket specs approved or persisted by the coordinating session (e.g., to GitHub Issues & Projects via the `github-tasks` skill). |
-| **`coder`** | Implement cohesive vertical slices using the repo's existing stack and installed plugins; run self-verification checks. | Compliant branch, atomic commits, PR opened/updated, and exact check commands/outcomes reported. |
+| **`planner`** | Read-only scoping, defining workspace/module boundaries and shared TS/Zod contracts (per `rules/architecture.md`), and drafting tracker-ready tickets with dependencies and acceptance criteria. | Self-contained ticket specs approved or persisted by the coordinating session (e.g., to GitHub Issues & Projects via the `github-tasks` skill). |
+| **`coder`** | Implement cohesive TypeScript vertical slices across shared contracts, backend, and web/mobile using the repo's existing stack and installed plugins; run workspace checks (`typecheck`, `lint`, `arch:check` if present, `test`, `build`). | Compliant branch, atomic commits, PR opened/updated, and exact check commands/outcomes reported. |
 | **`tester`** | Add/run unit, integration, and E2E tests covering acceptance criteria, edge cases, and regressions (test files only). | Clear `Pass` / `Pass with Risks` / `Fail` verdict backed by executed commands and observed output. |
-| **`reviewer`** | Read-only diff review for correctness, security, architecture, performance, and test coverage. | Clear `Approve` / `Approve with Comments` / `Request Changes` verdict with prioritized findings. |
+| **`reviewer`** | Read-only diff review enforcing `rules/architecture.md` and `ARCHITECTURE.md` alongside correctness, security, performance, and test coverage. | Clear `Approve` / `Approve with Comments` / `Request Changes` verdict with prioritized findings. |
 | **`release-agent`** | Verify readiness, prepare changelog/rollout/rollback plan, and execute release steps after explicit human sign-off. | Release checklist verified and human-approved merge, tag, migration, or deployment completed with smoke checks. |
 
 ## 2. Branch & PR Ownership

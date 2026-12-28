@@ -7,10 +7,11 @@
 - **Project**: `<project-name>`
 - **Topology**: Monorepo (`pnpm` workspaces + `Turborepo`) | Single Frontend + Backend
 - **Surfaces**:
-  - **Backend**: `<e.g., apps/api — Fastify / Hono / Express>`
-  - **Web**: `<e.g., apps/web — React / Next.js / Vite>`
+  - **Backend**: `<e.g., apps/api — Fastify (default; or specify alternative)>`
+  - **Web**: `<e.g., apps/web — Next.js>`
   - **Mobile**: `<e.g., apps/mobile — Expo / React Native (or remove if unused)>`
-- **Toolchain**: TypeScript (strict, ESM) · ESLint · Prettier · Vitest · Zod · dependency-cruiser · Husky + Commitlint · UI: Zustand · TanStack Query · React Hook Form
+  - **Persistence**: `<e.g., PostgreSQL + Drizzle ORM (when relational persistence is required)>`
+- **Toolchain**: `pnpm` · Turborepo (multi-app) · TypeScript (strict, ESM) · ESLint · Prettier · Vitest · Zod · dependency-cruiser · Husky + Commitlint · UI: Zustand · TanStack Query · React Hook Form
 
 ## Workspace Map
 

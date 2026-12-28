@@ -1,6 +1,6 @@
 ---
 trigger: always_on
-description: Hybrid TypeScript architecture, monorepo workspace boundaries, strict type safety, runtime validation, and enforcement gates for all JS/TS repositories.
+description: Approved TypeScript technology stack, dependency policy, hybrid architecture, monorepo workspace boundaries, strict type safety, runtime validation, and completion gates for all JS/TS repositories.
 ---
 
 # TypeScript Architecture & Boundaries
@@ -9,23 +9,37 @@ Follow these rules across all JavaScript/TypeScript repositories (monorepos with
 
 ## 1. Precedence
 
-Inspect and follow the target repository's own `ARCHITECTURE.md`, ADRs, `tsconfig*.json`, and established conventions first. Apply the factory defaults below to greenfield repositories, new apps/packages, or unstructured areas.
+- Inspect and follow the target repository's own `ARCHITECTURE.md`, ADRs, `tsconfig*.json`, and established stack/lockfile first (per `rules/codebase-respect.md`).
+- Apply the **Approved Technology Stack** and architectural defaults below to greenfield repositories, new apps/packages, or unstructured areas.
+- Apply the **Dependency Policy & Completion Gates** across **all** repositories.
 
-## 2. Default Greenfield Toolchain
+## 2. Technology Stack and Dependency Policy
 
-When a repository does not already specify alternatives:
+### Approved Technology Stack
 
-- **Monorepo**: `pnpm` workspaces + `Turborepo`
-- **Language**: strict TypeScript (ESM)
-- **Lint & Format**: `ESLint` + `Prettier`
-- **Tests**: `Vitest`
-- **Runtime Validation**: `Zod`
-- **Architecture Enforcement**: `dependency-cruiser`
-- **Git Guardrails**: Husky + Commitlint (per `rules/git-workflow.md`)
-- **State Management (UI)**: `useState` / `useReducer` (local) + `Zustand` (shared client slices)
-- **Data Fetching (UI)**: `TanStack Query`
-- **Forms (UI)**: `React Hook Form`
-- **Dependencies**: No new libraries without approval
+- **Language**: All applications must be written in TypeScript (ESM) with strict mode enabled (`strict: true`, plus §5 settings).
+- **Package Manager**: Use `pnpm` as the standard package manager.
+- **Monorepo**: Use `Turborepo` (with `pnpm` workspaces) for multi-application repositories.
+- **Web Applications**: Use `Next.js` for web applications.
+- **Mobile Applications**: Use `Expo` for mobile applications.
+- **Backend Services**: Use `Fastify` for standalone backend services unless otherwise specified.
+- **Relational Persistence**: Use `PostgreSQL` and `Drizzle ORM` when relational persistence is required.
+- **Client State**: Use `useState` / `useReducer` for local UI state and `Zustand` for shared client state.
+- **Server State (Client)**: Use `TanStack Query` for client-side server state.
+- **Forms**: Use `React Hook Form` for non-trivial forms.
+- **Validation & Contracts**: Use `Zod` for runtime validation and shared API contracts.
+- **Quality & Guardrail Tooling**: `ESLint` + `Prettier` (lint/format), `Vitest` (tests), `dependency-cruiser` (architecture boundaries), and Husky + Commitlint (Git guardrails per `rules/git-workflow.md`).
+
+### Dependency Policy & Completion Gates
+
+- Prefer approved dependencies over introducing alternatives.
+- Do not install multiple packages that solve the same problem.
+- Prefer native platform APIs when an external dependency provides no meaningful benefit.
+- Do not install dependencies for hypothetical future requirements.
+- Verify dependency compatibility before installation (runtime/Node version, TypeScript, framework, and peer dependencies), and run the repository's package audit command (`pnpm audit` or repo equivalent) after adding or upgrading dependencies.
+- Require approval for dependencies outside the approved technology stack.
+- Proactively identify redundant, deprecated, or unnecessary dependencies (report them in task summaries rather than performing unapproved unrelated removals).
+- All projects must pass linting, type checking, testing, and applicable build checks before completion.
 
 ## 3. Monorepo & Workspace Boundaries (`apps/*` + `packages/*`)
 
@@ -67,6 +81,6 @@ When a repository does not already specify alternatives:
 
 ## 6. Enforcement & Decision Gate
 
-- **`planner`**: Specify workspace/module boundaries, shared Zod/TS contracts, and architectural trade-offs before coding. Confirm greenfield or major structural decisions with the user.
-- **`coder`**: Implement strictly within these boundaries, update `ARCHITECTURE.md` when adding apps/packages or recording ADRs, and run mechanical gates (`typecheck`, `lint`, `format:check`, `arch:check`, `test`, `build`).
-- **`reviewer`**: Treat boundary leaks, circular dependencies, `any`/unsafe casts, unvalidated external inputs, and undocumented architectural drift as blocking issues.
+- **`planner`**: Specify workspace/module boundaries, shared Zod/TS contracts, approved-stack choices (flagging any dependencies outside the approved stack for approval), and architectural trade-offs before coding. Confirm greenfield or major structural decisions with the user.
+- **`coder`**: Implement strictly within these boundaries and the Technology Stack and Dependency Policy (verifying compatibility and auditing dependencies, requesting approval for anything outside the approved stack, and flagging redundant/deprecated/unnecessary dependencies), update `ARCHITECTURE.md` when adding apps/packages or recording ADRs, and pass all applicable completion gates (`typecheck`, `lint`, `format:check`, `arch:check`, `test`, `build`).
+- **`reviewer`**: Treat boundary leaks, circular dependencies, `any`/unsafe casts, unvalidated external inputs, unapproved/duplicate/speculative dependencies, missing completion checks, and undocumented architectural drift as blocking issues.

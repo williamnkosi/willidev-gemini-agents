@@ -7,7 +7,7 @@ Central TypeScript / JavaScript-ecosystem **Agent Factory** for reusable Gemini 
 | Agent | File | Focus |
 | :--- | :--- | :--- |
 | **Planner** | [`agents/planner.md`](./agents/planner.md) | Product & technical planning, workspace/module boundaries, shared Zod/TS contracts, and tracker-ready tasks |
-| **Coder** | [`agents/coder.md`](./agents/coder.md) | TypeScript engineer for monorepos, Web (React/Next.js/Vite), Mobile (Expo/RN), and Node/TS backends within hybrid boundaries |
+| **Coder** | [`agents/coder.md`](./agents/coder.md) | TypeScript engineer for monorepos, Web (Next.js/React), Mobile (Expo/RN), and Node/TS backends (Fastify, PostgreSQL/Drizzle) within hybrid boundaries |
 | **Tester** | [`agents/tester.md`](./agents/tester.md) | Vitest/Jest unit tests, isolated port tests, Zod contract & adapter checks, web/mobile E2E verification (test files only) |
 | **Reviewer** | [`agents/reviewer.md`](./agents/reviewer.md) | Diff-scoped review enforcing `rules/architecture.md`, strict TS hygiene, runtime validation, security, and performance |
 | **Release Agent** | [`agents/release-agent.md`](./agents/release-agent.md) | Changesets/semver, frozen-lockfile builds, backward-compatible backend → web → mobile rollouts, and approval-gated releases |
@@ -16,8 +16,8 @@ Central TypeScript / JavaScript-ecosystem **Agent Factory** for reusable Gemini 
 
 | Rule | File | Scope |
 | :--- | :--- | :--- |
-| **Architecture** | [`rules/architecture.md`](./rules/architecture.md) | Always-on hybrid architecture (Ports & Adapters backend, Feature-Sliced web/mobile), workspace boundaries, strict TS, and Zod validation |
-| **Codebase Respect** | [`rules/codebase-respect.md`](./rules/codebase-respect.md) | Always-on guardrail to inspect JS/TS repos, follow TypeScript-first and lockfile discipline, and apply the Refactoring Policy |
+| **Architecture** | [`rules/architecture.md`](./rules/architecture.md) | Always-on approved technology stack, dependency policy, hybrid architecture (Ports & Adapters backend, Feature-Sliced web/mobile), workspace boundaries, strict TS, Zod validation, and completion gates |
+| **Codebase Respect** | [`rules/codebase-respect.md`](./rules/codebase-respect.md) | Always-on guardrail to inspect JS/TS repos, follow TypeScript-first, lockfile and dependency hygiene, and apply the Refactoring Policy |
 | **Git Workflow** | [`rules/git-workflow.md`](./rules/git-workflow.md) | Always-on Conventional Commits, branch naming regex, and Husky/Commitlint hook requirements for JS/TS repos |
 | **Team Workflow** | [`rules/team-workflow.md`](./rules/team-workflow.md) | Always-on `planner → coder → tester → reviewer → release-agent` handoffs, branch/PR ownership, retry cap, and skip rules |
 

@@ -11,6 +11,11 @@ Use this skill when starting a new JavaScript/TypeScript project or adding missi
 
 - **Monorepo**: `pnpm` workspaces + `Turborepo` (v2)
 - **Language**: Strict TypeScript (ESM)
+- **Web**: `Next.js`
+- **Mobile**: `Expo`
+- **Standalone Backend**: `Fastify` (unless otherwise specified)
+- **Relational Persistence**: `PostgreSQL` + `Drizzle ORM` (when required)
+- **UI State & Forms**: `Zustand` (shared client state), `TanStack Query` (server state), `React Hook Form` (non-trivial forms)
 - **Lint & Format**: `ESLint` flat config + `Prettier`
 - **Tests**: `Vitest`
 - **Runtime Validation**: `Zod`
@@ -47,6 +52,7 @@ Use this skill when starting a new JavaScript/TypeScript project or adding missi
    - Adapt web/mobile `tsconfig.json` files to extend `tsconfig.base.json` with `"module": "ESNext"`, `"moduleResolution": "Bundler"`, and `"noEmit": true`.
 
 4. **Install Missing Dev Dependencies & Audit**
+   - Verify dependency compatibility before installation (runtime/Node version, TypeScript, framework, and peer dependencies), avoid duplicate or speculative packages, and obtain approval for any dependency outside the approved stack in `rules/architecture.md`.
    - Using the repository's package manager (default `pnpm`), install only missing root dev dependencies:
      ```bash
      pnpm add -Dw typescript eslint @eslint/js typescript-eslint eslint-config-prettier prettier dependency-cruiser vitest turbo

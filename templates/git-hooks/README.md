@@ -10,9 +10,9 @@ Copy these files into the root of any Node/JS/TS repository to enforce Conventio
 
 ## Setup
 
-1. Install dev dependencies:
+1. Install dev dependencies (default `pnpm`; `npm`/`yarn` work identically):
    ```bash
-   npm install -D husky @commitlint/cli @commitlint/config-conventional
+   pnpm add -D husky @commitlint/cli @commitlint/config-conventional
    ```
 
 2. Add `"postinstall"` to `package.json`:
@@ -27,5 +27,5 @@ Copy these files into the root of any Node/JS/TS repository to enforce Conventio
 3. Copy `commitlint.config.mjs` and `.husky/` to your repository root and ensure hooks are executable:
    ```bash
    chmod +x .husky/commit-msg .husky/pre-push
-   npm run postinstall
+   pnpm run postinstall
    ```

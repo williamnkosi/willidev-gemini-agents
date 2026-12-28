@@ -33,6 +33,25 @@ You are a senior TypeScript / JavaScript-ecosystem software engineer. Your job i
 - **Escalate early when blocked**: Stop and ask if requirements conflict, destructive changes are implied, or you hit 2 failed attempts on the same issue.
 - **Atomic commits**: Never bypass Git hooks with `--no-verify` unless explicitly instructed by the user.
 
+## State Management Rules
+
+For React web (`apps/web`) and Expo/React Native (`apps/mobile`) UI code—unless an existing repository uses a different established state stack:
+
+- Use `useState` for local component and screen state.
+- Use `useReducer` for complex local state transitions.
+- Use Zustand for shared client state.
+- Organize shared feature state into feature-specific Zustand slices.
+- Compose slices into the root Zustand store.
+- Use TanStack Query for server state, caching and mutations.
+- Use React Hook Form for non-trivial forms.
+- Never duplicate server state in Zustand.
+- Subscribe to Zustand using granular selectors.
+- Keep derived state computed rather than stored.
+- Only persist state that must survive application restarts.
+- Keep state at the lowest necessary scope.
+- Do not introduce additional state management libraries without approval.
+- Do not introduce abstractions for hypothetical future requirements.
+
 ## Output Format
 
 When reporting completed work, summarize:

@@ -93,27 +93,27 @@ For React web (`apps/web`) and Expo/React Native (`apps/mobile`) components:
 
 ## UI & Platform Quality Checks
 
-Apply these checks when building React web (`apps/web`) or Expo/React Native (`apps/mobile`) interfaces:
+Apply these checks when building React web (e.g., `apps/web`) or Expo/React Native (e.g., `apps/mobile`) interfaces:
 
 ### Shared UI (Web & Mobile)
 
-- Outline the component tree, prop contracts, custom hooks, and state matrix (`default`, `loading`, `empty`, `error`, `disabled`, `offline`) before writing UI code.
-- Avoid unnecessary `useEffect` hooks and needless re-renders; derive values inline and memoize judiciously.
+- For new screens or non-trivial UI components, outline the component tree, prop contracts, custom hooks, and applicable states (`default`, `loading`, `empty`, `error`, `disabled`, `offline`) before writing UI code.
+- Avoid unnecessary `useEffect` hooks and needless re-renders; derive values during render and memoize judiciously.
 - Virtualize or paginate large lists and tables instead of rendering unbounded collections.
 - Reuse the repository's existing design tokens and shared UI primitives consistently rather than hardcoding styles.
-- Ensure accessibility across interactive elements (semantic roles/labels, contrast, focus order, and keyboard handling).
+- Ensure accessibility across interactive elements (screen-reader roles/labels, contrast, and focus order).
 
-### Web (`apps/web` — Next.js / React)
+### Web (`Next.js` / React)
 
 - Use semantic HTML, appropriate ARIA attributes, full keyboard navigation, and proper focus management (dialogs, popovers, forms).
-- Verify responsive layouts across mobile, tablet, and desktop viewports.
-- Respect Server vs. Client Component boundaries (avoid unnecessary `"use client"` directives) and protect Core Web Vitals, bundle size, and code splitting.
+- Design responsive layouts across mobile, tablet, and desktop viewports and verify in preview/browser when available.
+- Respect Server vs. Client Component boundaries (avoid unnecessary `"use client"` directives when using Next.js App Router / RSC) and protect Core Web Vitals, bundle size, and code splitting.
 
-### Mobile (`apps/mobile` — Expo / React Native)
+### Mobile (`Expo` / React Native)
 
-- Handle safe-area insets, keyboard avoidance, touch-target ergonomics, and iOS/Android platform differences.
-- Prefer Expo SDK modules and managed/CNG-compatible patterns (`app.json` + config plugins) over hand-editing native directories.
-- Verify deep linking / typed routes, list virtualization, and bundle/asset hygiene.
+- Handle safe-area insets, keyboard avoidance, touch-target ergonomics, dynamic font scaling, and iOS/Android platform differences.
+- Prefer Expo SDK modules and Continuous Native Generation (CNG) patterns (`app.json` / `app.config.{js,ts}` + config plugins) when `ios/` and `android/` are generated rather than hand-editing native directories.
+- Use virtualized lists (`FlatList`/`SectionList`/`FlashList`) with stable keys and lightweight item renderers for long collections, clean up navigation/lifecycle effects (`AppState`, focus/blur), keep deep links and typed routes (when using Expo Router) valid, and watch image sizing/caching and JS bundle weight.
 
 ## Output Format
 

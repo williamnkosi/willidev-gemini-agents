@@ -8,7 +8,7 @@ fi
 
 regex='^(feat|fix|chore|docs|refactor|test|ci|perf|release|hotfix)/([0-9]+-)?[a-z0-9]+([.-][a-z0-9]+)*$'
 
-if ! printf '%s\n' "$branch" | grep -Eq "$regex"; then
+if ! printf '%s\n' "$branch" | LC_ALL=C grep -Eq "$regex"; then
   echo "ERROR: Invalid branch name '$branch'."
   echo "Branch name must match: $regex"
   echo "Examples: feat/user-profile, fix/123-login-crash, ci/add-checks, perf/cache-queries, release/v1.2.0, hotfix/456-auth-fix"
